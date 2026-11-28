@@ -105,11 +105,29 @@ Still refused: `matmul`, `sum` and the other reductions of complex arrays,
 allocatable, pointer and optional complex arrays, complex components and
 `complex(16)`.
 
+## Array components of derived type (v0.40.0)
+
+<!-- From the README of go-embedded-fortran/fortran at v0.40.0, paragraph "Array components of derived type". -->
+
+On the 3151 `dg-do run` files of `gfortran.dg`, `identical` goes from 277 to 284
+and `refused-by-us` from 2094 to 2087: seven files move from refused to
+identical, and none that was identical changes class.
+
+Rank-1 array components of derived type, fixed-size or allocatable, run:
+elements, whole-array assignment with reallocation, `allocate`, `deallocate`
+and `allocated`, `size`, `lbound`, `ubound` and `shape`, deep copy, structure
+constructors, `intent(out)` and output. So do array constructors of derived
+type.
+
+Still refused: components of rank 2 or more, sections of arrays of derived type
+and implied-do constructors of derived type.
+
 ## Still refused by the evaluator
 
 Type extension, `select type` and dynamic dispatch, pointer components,
 derived-type named constants and allocatable derived-type variables, arrays of
-derived type of rank above 1 or with sections, character arrays, `read` from a
+derived type of rank above 1 or with sections (rank-1 array components and
+array constructors of derived type run since v0.40.0), character arrays, `read` from a
 unit, complex components (complex scalars and arrays run since v0.38.0 and v0.39.0), vector subscripts, `elsewhere`, a `dim=` or `mask=`
 argument of a reduction, optional arguments, an initialised local variable of a
 procedure, an array declared with an initialisation, internal files and `read` (the README's
