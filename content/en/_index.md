@@ -31,6 +31,10 @@ by hand.
   See [Front end]({{< relref "front-end" >}}).
 - **An evaluator.** `eval` runs all 14 golden programs, byte-identical to their
   goldens (stdout, stderr and exit status), which gfortran 15.2.0 produced.
+- **Complex numbers (v0.38.0, v0.39.0).** `complex(4)` and `complex(8)` scalars
+  and arrays of rank 1 to 7 run, with gfortran's arithmetic. On the 3151
+  `gfortran.dg` run tests, 277 are identical to gfortran 15.2.0 at v0.39.0. See
+  [Status]({{< relref "status" >}}#complex-numbers-v0380-and-v0390).
 - **An I/O runtime.** `rt`, ported from flang-rt: 71 096 of 71 135 differential
   cases against gfortran 15.2.0 are identical and the 39 others are in
   documented classes. See [I/O runtime]({{< relref "io-runtime" >}}).

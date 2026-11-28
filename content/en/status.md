@@ -66,12 +66,51 @@ elements, a character result of more than `MaxStringLen` (2^26) characters and a
 output list of more than `MaxArrayElems` values are refused at run time before
 anything is allocated.
 
+## Complex numbers (v0.38.0 and v0.39.0)
+
+<!-- From the README of go-embedded-fortran/fortran at v0.39.0, paragraphs "Complex scalars" (2026-11-22) and "Complex arrays" (2026-11-23). The rest of this page is from the README at v0.17.0. -->
+
+The `foracle` run-rate compares `eval` with gfortran 15.2.0 on the 3151
+`dg-do run` files of `gfortran.dg`, and puts each in one class:
+
+| class | v0.38.0 | v0.39.0 |
+|---|---|---|
+| identical | 271 | 277 |
+| both-failed | 23 | 23 |
+| differs | 4 | 4 |
+| refused-by-us | 2100 | 2094 |
+| gfortran-failed | 433 | 433 |
+| skipped | 320 | 320 |
+
+**Complex scalars (v0.38.0).** `complex(4)` and `complex(8)` scalars are
+variables, dummy arguments, function results, host- and module-associated
+variables and named constants. The arithmetic is gfortran's at `-O0`: the
+general product and Smith's division, each operation rounded to its kind.
+`cmplx`, `dcmplx`, `real`, `dble`, `aimag`, `int`, `conjg`, `==`, `/=`,
+list-directed and formatted output, internal `READ` and `Session.Get` are
+supported. `abs` is within 1 ulp of the exact value (checked against
+`math/big`); `exp` and `log` are held to 2 ulp.
+
+**Complex arrays (v0.39.0).** `complex(4)` and `complex(8)` arrays of rank 1 to
+7 are variables of constant bounds, named constants, module and host-associated
+variables, dummy arguments (explicit, assumed or assumed-size shape) and
+function results. Sections, constructors, every elemental operator, `real`,
+`aimag`, `conjg`, `abs`, `cmplx`, `dble`, `size`, `shape`, `lbound`, `ubound`,
+`reshape`, `transpose`, `dot_product` and output work. The output of the test
+programs matches gfortran 15.2.0 byte for byte, except that a folded
+`dot_product` of two zero-sized complex vectors prints a complex zero, as F2018
+16.9.71 says, where gfortran prints the integer `0`.
+
+Still refused: `matmul`, `sum` and the other reductions of complex arrays,
+allocatable, pointer and optional complex arrays, complex components and
+`complex(16)`.
+
 ## Still refused by the evaluator
 
 Type extension, `select type` and dynamic dispatch, pointer components,
 derived-type named constants and allocatable derived-type variables, arrays of
 derived type of rank above 1 or with sections, character arrays, `read` from a
-unit, complex variables, vector subscripts, `elsewhere`, a `dim=` or `mask=`
+unit, complex components (complex scalars and arrays run since v0.38.0 and v0.39.0), vector subscripts, `elsewhere`, a `dim=` or `mask=`
 argument of a reduction, optional arguments, an initialised local variable of a
 procedure, an array declared with an initialisation, internal files and `read` (the README's
 list, as written; part 5 above added internal files, and the README does not
