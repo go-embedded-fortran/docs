@@ -39,6 +39,11 @@ by hand.
   fixed or allocatable, and array constructors of derived type run. On the 3151
   `gfortran.dg` run tests, 284 are identical to gfortran 15.2.0. See
   [Status]({{< relref "status" >}}#array-components-of-derived-type-v0400).
+- **Allocatable variables of derived type (v0.41.0).** Scalars and rank 1 run:
+  `allocate`, `deallocate`, `allocated`, assignment with reallocation,
+  `move_alloc`, `source=` and `mold=`. On the 3151 `gfortran.dg` run tests, 294
+  are identical to gfortran 15.2.0. See
+  [Status]({{< relref "status" >}}#allocatable-variables-of-derived-type-v0410).
 - **An I/O runtime.** `rt`, ported from flang-rt: 71 096 of 71 135 differential
   cases against gfortran 15.2.0 are identical and the 39 others are in
   documented classes. See [I/O runtime]({{< relref "io-runtime" >}}).
