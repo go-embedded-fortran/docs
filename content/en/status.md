@@ -122,10 +122,29 @@ type.
 Still refused: components of rank 2 or more, sections of arrays of derived type
 and implied-do constructors of derived type.
 
+## Allocatable variables of derived type (v0.41.0)
+
+<!-- From the body of go-embedded-fortran/fortran PR #63 (v0.41.0). -->
+
+On the 3151 `dg-do run` files of `gfortran.dg` (`--jobs 4 --timeout 60s`),
+`identical` goes from 284 to 294 and `refused-by-us` from 2087 to 2076; `differs`
+goes from 4 to 5. The other classes do not move: both-failed 23, gfortran-failed
+433, skipped 320.
+
+Allocatable variables of derived type, scalar and rank 1, run: `allocate`,
+`deallocate` and `allocated`, intrinsic assignment with reallocation,
+`move_alloc`, `allocate` with `source=` and `mold=`, and a function with an
+allocatable scalar result of derived type. A structure constructor keeps an
+unallocated allocatable component unallocated (F2018 7.5.10 paragraph 7).
+
+Still refused: rank 2 or more, allocatable array results, allocatable dummy
+arguments, dynamic types, and `stat=` and `errmsg=`.
+
 ## Still refused by the evaluator
 
 Type extension, `select type` and dynamic dispatch, pointer components,
-derived-type named constants and allocatable derived-type variables, arrays of
+derived-type named constants, allocatable derived-type variables of rank 2 or more, allocatable
+derived-type dummies and results that are arrays (scalars and rank 1 run since v0.41.0), arrays of
 derived type of rank above 1 or with sections (rank-1 array components and
 array constructors of derived type run since v0.40.0), character arrays, `read` from a
 unit, complex components (complex scalars and arrays run since v0.38.0 and v0.39.0), vector subscripts, `elsewhere`, a `dim=` or `mask=`
