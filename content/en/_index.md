@@ -44,6 +44,11 @@ by hand.
   `move_alloc`, `source=` and `mold=`. On the 3151 `gfortran.dg` run tests, 294
   are identical to gfortran 15.2.0. See
   [Status]({{< relref "status" >}}#allocatable-variables-of-derived-type-v0410).
+- **Dummy arrays of derived type (v0.42.0).** Rank-1 dummies of derived type run
+  (assumed-shape, explicit-shape, assumed-size, declared lower bounds), and the
+  declared bounds of dummy arrays are right. On the 3151 `gfortran.dg` run tests,
+  295 are identical to gfortran 15.2.0. See
+  [Status]({{< relref "status" >}}#dummy-arrays-of-derived-type-and-declared-bounds-v0420).
 - **An I/O runtime.** `rt`, ported from flang-rt: 71 096 of 71 135 differential
   cases against gfortran 15.2.0 are identical and the 39 others are in
   documented classes. See [I/O runtime]({{< relref "io-runtime" >}}).

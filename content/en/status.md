@@ -140,6 +140,29 @@ unallocated allocatable component unallocated (F2018 7.5.10 paragraph 7).
 Still refused: rank 2 or more, allocatable array results, allocatable dummy
 arguments, dynamic types, and `stat=` and `errmsg=`.
 
+## Dummy arrays of derived type, and declared bounds (v0.42.0)
+
+<!-- From the body of go-embedded-fortran/fortran PR #64 (v0.42.0). -->
+
+On the 3151 `dg-do run` files of `gfortran.dg` (`--jobs 4 --timeout 60s`),
+`identical` goes from 294 to 295 and `refused-by-us` from 2076 to 2075. The other
+classes do not move: both-failed 23, differs 5, gfortran-failed 433, skipped 320.
+
+Rank-1 dummy arguments of derived type run (`TYPE(t)`, and `CLASS(t)` taken as
+its declared type): assumed-shape, explicit-shape (sequence association) and
+assumed-size, with declared lower bounds and `intent(out)`. The dummy is
+associated with the actual's objects (F2018 15.5.2.4); given `(x)`, it gets
+copies.
+
+Two earlier defects gave wrong values without a message, and are fixed:
+
+1. The declared lower bounds of dummy arrays of intrinsic type: a lower bound
+   that is not constant, and `(lo:)` or `(lo:*)`, were taken as 1.
+2. `LBOUND` and `UBOUND` of a dimension of zero extent returned the declared
+   bounds instead of 1 and 0 (F2018 16.9.109 and 16.9.196).
+
+Still refused: arrays of derived type of rank 2 or more (the next part).
+
 ## Still refused by the evaluator
 
 Type extension, `select type` and dynamic dispatch, pointer components,
