@@ -7,7 +7,7 @@
 <https://go-embedded-fortran.github.io/docs/>.
 
 A [Hugo](https://gohugo.io/) site with the [tannevaled/hextra](https://github.com/tannevaled/hextra)
-fork of the [Hextra](https://github.com/imfing/hextra) theme (pinned to v0.24.1),
+fork of the [Hextra](https://github.com/imfing/hextra) theme (pinned to v0.26.0),
 built the same way as the [go-embedded-julia documentation](https://github.com/go-embedded-julia/docs),
 with go-embedded-fortran's branding. The organization is **in development**: the
 site gives the status of the milestones, the front end, the I/O runtime, the oracle
@@ -43,7 +43,7 @@ to `main` replaces the directory of the version it describes, and nothing else.
 | `layouts/_partials/custom/content-begin.html` | the outdated-version banner (reads `versions.json`) |
 | `layouts/_partials/favicons.html` | the brand's favicons |
 | `assets/css/custom.css` | the brand colour as Hextra's primary colour, the table headers |
-| `themes/hextra` | submodule: [tannevaled/hextra](https://github.com/tannevaled/hextra), pinned to v0.24.1 |
+| `themes/hextra` | submodule: [tannevaled/hextra](https://github.com/tannevaled/hextra), pinned to v0.26.0 |
 | `branding` | submodule: [go-embedded-fortran/brand](https://github.com/go-embedded-fortran/brand) (the mark, its PNGs and ICO) |
 | `scripts/publish-version.sh` | puts one build into a `gh-pages` checkout and rewrites `versions.json`, `latest` and the root redirect |
 
