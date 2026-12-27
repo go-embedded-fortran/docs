@@ -163,12 +163,44 @@ Two earlier defects gave wrong values without a message, and are fixed:
 
 Still refused: arrays of derived type of rank 2 or more (the next part).
 
+## Local arrays of derived type of rank 2 to 7 (v0.43.0)
+
+<!-- From the bodies of go-embedded-fortran/fortran PRs #66 and #67 (v0.43.0). -->
+
+On the 3151 `dg-do run` files of `gfortran.dg` (`--jobs 4 --timeout 60s`),
+`identical` goes from 295 to 296 and `refused-by-us` from 2075 to 2074:
+`bound_5.f90` moves from refused to identical, and none that was identical
+changes class. The other classes do not move: both-failed 23, differs 5,
+gfortran-failed 433, skipped 320.
+
+Local, non-allocatable arrays of derived type of rank 2 to 7 with constant
+bounds run: element access with a bounds check per dimension, `a(i, j)%c`,
+whole-array assignment between arrays of the same type and shape, whole-array
+`print`, `size`, `lbound`, `ubound`, `shape`, and `a%c` for a scalar integer,
+real or logical component. The element count is checked for overflow when the
+array is declared.
+
+Still refused for these arrays: dummy and allocatable arrays, initialisers,
+non-constant bounds, sections, derived or array components through `a%c`, the
+other array intrinsics, and assignment from a scalar or a value of another type.
+
+`foracle run-rate-diff OLD.tsv NEW.tsv` compares two `run-rate --out` files by
+path: one block per class transition, then the files on one side only, then
+`left identical: K` or `none left identical`. It exits 0 when no file left
+`identical`, 1 when some did (a file absent from the new report included) and 2
+on a usage, read or parse error.
+
+Open defect, older than this release: a generic `interface assignment(=)` is
+ignored and intrinsic assignment runs instead
+([#69](https://github.com/go-embedded-fortran/fortran/issues/69)).
+
 ## Still refused by the evaluator
 
 Type extension, `select type` and dynamic dispatch, pointer components,
 derived-type named constants, allocatable derived-type variables of rank 2 or more, allocatable
 derived-type dummies and results that are arrays (scalars and rank 1 run since v0.41.0), arrays of
-derived type of rank above 1 or with sections (rank-1 array components and
+derived type of rank above 1 other than local ones of constant bounds (which run since v0.43.0) or
+with sections (rank-1 array components and
 array constructors of derived type run since v0.40.0), character arrays, `read` from a
 unit, complex components (complex scalars and arrays run since v0.38.0 and v0.39.0), vector subscripts, `elsewhere`, a `dim=` or `mask=`
 argument of a reduction, optional arguments, an initialised local variable of a
