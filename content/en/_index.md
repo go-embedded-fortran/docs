@@ -49,6 +49,10 @@ by hand.
   declared bounds of dummy arrays are right. On the 3151 `gfortran.dg` run tests,
   295 are identical to gfortran 15.2.0. See
   [Status]({{< relref "status" >}}#dummy-arrays-of-derived-type-and-declared-bounds-v0420).
+- **Local arrays of derived type of rank 2 to 7 (v0.43.0).** Non-allocatable
+  arrays of constant bounds run. On the 3151 `gfortran.dg` run tests, 296 are
+  identical to gfortran 15.2.0. See
+  [Status]({{< relref "status" >}}#local-arrays-of-derived-type-of-rank-2-to-7-v0430).
 - **An I/O runtime.** `rt`, ported from flang-rt: 71 096 of 71 135 differential
   cases against gfortran 15.2.0 are identical and the 39 others are in
   documented classes. See [I/O runtime]({{< relref "io-runtime" >}}).
